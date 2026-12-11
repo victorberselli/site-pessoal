@@ -1,13 +1,78 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>BLOG</h1>
-    <hr>
-    <h2>Victor Berselli</h2>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Blog | Victor A. Berselli{% endblock %}
+{% block description %}Notícias, artigos e curiosidades de Victor A. Berselli.{% endblock %}
+
+{% block content %}
+<section class="bg-ink-950 text-white">
+    <div class="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:py-20">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-green-200">Leitura e descoberta</p>
+        <h1 class="mt-4 text-5xl font-semibold tracking-tight sm:text-6xl">Blog</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+            Notícias, artigos e curiosidades para acompanhar e explorar.
+        </p>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-6 py-14 sm:px-8 lg:py-20">
+    <form class="mb-9 flex max-w-2xl flex-col gap-3 sm:flex-row" action="{% url 'blog:index' %}" method="get" role="search">
+        <label class="sr-only" for="article-search">Buscar publicações</label>
+        <input
+            class="min-h-12 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-slate-900 placeholder:text-slate-500 focus:border-ink-700 focus:outline-none focus:ring-2 focus:ring-ink-700/20"
+            id="article-search"
+            name="q"
+            type="search"
+            value="{{ query }}"
+            placeholder="Buscar notícias e curiosidades"
+        >
+        <button class="min-h-12 rounded-xl bg-ink-950 px-6 font-semibold text-white transition hover:bg-ink-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-700" type="submit">
+            Buscar
+        </button>
+    </form>
+
+    {% if articles %}
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {% for article in articles %}
+                <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-700">
+                        <span>{{ article.category|default:"Publicação" }}</span>
+                        <time class="shrink-0" datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"d/m/Y" }}</time>
+                    </div>
+                    <h2 class="mt-5 text-2xl font-semibold leading-snug text-slate-950">
+                        <a class="hover:text-ink-700" href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+                    </h2>
+                    <p class="mt-3 flex-1 leading-7 text-slate-600">{{ article.excerpt }}</p>
+                    <a class="mt-6 inline-flex items-center gap-2 font-semibold text-ink-800 hover:text-ink-600" href="{{ article.get_absolute_url }}">
+                        Ler artigo <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+
+        {% if articles.has_other_pages %}
+            <nav class="mt-10 flex items-center justify-between border-t border-slate-200 pt-6" aria-label="Paginação">
+                {% if articles.has_previous %}
+                    <a class="rounded-lg px-4 py-2 font-semibold text-ink-800 hover:bg-slate-100" href="?q={{ query|urlencode }}&page={{ articles.previous_page_number }}">← Anterior</a>
+                {% else %}
+                    <span></span>
+                {% endif %}
+                <span class="text-sm text-slate-600">Página {{ articles.number }} de {{ articles.paginator.num_pages }}</span>
+                {% if articles.has_next %}
+                    <a class="rounded-lg px-4 py-2 font-semibold text-ink-800 hover:bg-slate-100" href="?q={{ query|urlencode }}&page={{ articles.next_page_number }}">Próxima →</a>
+                {% else %}
+                    <span></span>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-16 text-center">
+            <h2 class="text-2xl font-semibold text-slate-950">
+                {% if query %}Nenhum resultado encontrado{% else %}Ainda não há publicações{% endif %}
+            </h2>
+            <p class="mt-3 text-slate-600">
+                {% if query %}Tente buscar por outro termo.{% else %}As novas publicações aparecerão aqui.{% endif %}
+            </p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

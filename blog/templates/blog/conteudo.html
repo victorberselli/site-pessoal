@@ -1,21 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h3>LISTA</h3>
-    <ul>
-        <li>
-            <ol>
-                <li>Livro</li>
-                <li>Imagens</li>
-                <li>Discos</li>
-            </ol>
-        </li>
-        
-    </ul>    
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Exemplo | Blog{% endblock %}
+{% block description %}Exemplo de conteúdo do blog.{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-3xl px-6 py-20 sm:px-8">
+    <a class="font-semibold text-ink-800 hover:text-ink-600" href="{% url 'blog:index' %}">← Voltar ao blog</a>
+    <p class="mt-10 text-sm font-semibold uppercase tracking-[0.18em] text-ink-700">Exemplo</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-slate-950">Notícias, ideias e curiosidades</h1>
+    <p class="mt-6 text-lg leading-8 text-slate-600">
+        As publicações do blog podem ser criadas e editadas pelo painel
+        administrativo do Django.
+    </p>
+</section>
+{% endblock %}

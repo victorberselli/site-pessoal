@@ -1,11 +1,114 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
- <h1>Victor A. Berselli</h1>   
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Victor A. Berselli | Início{% endblock %}
+{% block description %}Conheça o espaço institucional de Victor A. Berselli e acompanhe notícias, ideias e curiosidades.{% endblock %}
+
+{% block content %}
+<section class="relative isolate overflow-hidden bg-ink-950 text-white">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_20%,rgba(181,218,156,0.2),transparent_38%)]"></div>
+    <div class="mx-auto grid max-w-7xl gap-14 px-6 py-24 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:py-32">
+        <div>
+            <p class="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-green-100">
+                <span class="h-2 w-2 rounded-full bg-green-300"></span>
+                Um espaço para ideias e projetos
+            </p>
+            <h1 class="mt-7 max-w-3xl text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+                Informação que aproxima. Ideias que inspiram.
+            </h1>
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+                Bem-vindo ao espaço de Victor A. Berselli. Aqui você encontra
+                informações institucionais e publicações sobre notícias,
+                conhecimentos e curiosidades.
+            </p>
+            <div class="mt-9 flex flex-wrap gap-4">
+                <a class="rounded-full bg-green-200 px-6 py-3 font-semibold text-ink-950 transition hover:bg-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-200" href="{% url 'blog:index' %}">
+                    Explorar o blog
+                </a>
+                <a class="rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#sobre">
+                    Sobre este espaço
+                </a>
+            </div>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/[0.06] p-8 shadow-2xl shadow-black/20 backdrop-blur sm:p-10">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-green-200">Explore</p>
+            <div class="mt-7 space-y-6">
+                <div class="flex gap-4">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-200/10 text-sm font-semibold text-green-200">01</span>
+                    <div>
+                        <h2 class="font-semibold">Conheça</h2>
+                        <p class="mt-1 text-sm leading-6 text-slate-300">Um espaço institucional com informações em um só lugar.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-200/10 text-sm font-semibold text-green-200">02</span>
+                    <div>
+                        <h2 class="font-semibold">Acompanhe</h2>
+                        <p class="mt-1 text-sm leading-6 text-slate-300">Notícias e curiosidades organizadas para uma leitura simples.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-200/10 text-sm font-semibold text-green-200">03</span>
+                    <div>
+                        <h2 class="font-semibold">Descubra</h2>
+                        <p class="mt-1 text-sm leading-6 text-slate-300">Novas ideias e assuntos para explorar no blog.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="sobre" class="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-24">
+    <div class="grid gap-8 md:grid-cols-[0.65fr_1.35fr] md:items-start">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-ink-700">Sobre</p>
+        <div>
+            <h2 class="max-w-3xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+                Um ponto de encontro entre presença institucional e conteúdo.
+            </h2>
+            <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
+                A página inicial apresenta este espaço. No blog, você pode
+                acompanhar notícias, artigos e curiosidades publicados por
+                Victor A. Berselli.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="bg-slate-50">
+    <div class="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-24">
+        <div class="flex flex-wrap items-end justify-between gap-5">
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.18em] text-ink-700">Leitura recente</p>
+                <h2 class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Do blog</h2>
+            </div>
+            <a class="font-semibold text-ink-800 hover:text-ink-600" href="{% url 'blog:index' %}">
+                Todas as publicações <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        {% if articles %}
+            <div class="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {% for article in articles %}
+                    <article class="rounded-2xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-lg">
+                        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-ink-700">
+                            {{ article.category|default:"Publicação" }}
+                        </p>
+                        <h3 class="mt-4 text-xl font-semibold leading-snug text-slate-950">
+                            <a class="hover:text-ink-700" href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+                        </h3>
+                        <p class="mt-3 line-clamp-3 leading-7 text-slate-600">{{ article.excerpt }}</p>
+                        <time class="mt-6 block text-sm text-slate-500" datetime="{{ article.published_at|date:'c' }}">
+                            {{ article.published_at|date:"d/m/Y" }}
+                        </time>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="mt-9 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+                <p class="text-lg font-semibold text-slate-900">As publicações aparecerão aqui.</p>
+                <p class="mt-2 text-slate-600">Acompanhe o blog para conferir os próximos artigos.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

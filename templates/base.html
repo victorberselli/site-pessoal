@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142820">
+    <meta name="description" content="{% block description %}Espaço institucional e publicações de Victor A. Berselli.{% endblock %}">
+    <link rel="manifest" href="{% static 'home/manifest.webmanifest' %}">
+    <link rel="icon" href="{% static 'home/icon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+    <title>{% block title %}Victor A. Berselli{% endblock %}</title>
+</head>
+<body class="min-h-screen bg-white font-sans text-slate-900 antialiased">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-ink-950" href="#conteudo">Pular para o conteúdo</a>
+    <header class="relative z-10 border-b border-white/10 bg-ink-950 text-white">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8" aria-label="Navegação principal">
+            <a class="flex items-center gap-3 font-semibold tracking-tight" href="{% url 'home:index' %}">
+                <img class="h-[60px] w-[60px] shrink-0 object-contain" src="{% static 'home/logo.png' %}" alt="" width="60" height="60">
+                <span>Victor A. Berselli</span>
+            </a>
+            <div class="flex items-center gap-5 text-sm font-medium text-slate-200 sm:gap-7">
+                <a class="transition hover:text-green-200" href="{% url 'home:index' %}">Início</a>
+                <a class="transition hover:text-green-200" href="{% url 'blog:index' %}">Blog</a>
+            </div>
+        </nav>
+    </header>
+    <main id="conteudo">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="bg-ink-950 text-slate-300">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p class="font-semibold text-white">Victor A. Berselli</p>
+            <p>Informação, notícias e curiosidades.</p>
+        </div>
+    </footer>
+    <script src="{% static 'home/register-service-worker.js' %}" defer></script>
+</body>
+</html>
