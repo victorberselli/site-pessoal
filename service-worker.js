@@ -1,11 +1,11 @@
-const CACHE_NAME = 'victor-site-v3';
+const CACHE_NAME = 'victor-site-282be629b5';
 const OFFLINE_URL = '/site-pessoal/offline/';
 const ADMIN_PREFIX = '/site-pessoal/admin/';
 const APP_SHELL = [
     '/site-pessoal/',
     '/site-pessoal/blog/',
     OFFLINE_URL,
-    '/site-pessoal/static/css/tailwind.css',
+    '/site-pessoal/static/css/tailwind.css?v=282be629b5',
     '/site-pessoal/static/home/manifest.webmanifest',
     '/site-pessoal/static/home/icon.svg',
     '/site-pessoal/static/home/logo.png',
