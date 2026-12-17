@@ -1,12 +1,14 @@
-const CACHE_NAME = 'victor-site-v2';
+{% load static %}const CACHE_NAME = 'victor-site-v3';
+const OFFLINE_URL = '{% url "home:offline" %}';
+const ADMIN_PREFIX = '{% url "home:index" %}admin/';
 const APP_SHELL = [
-    '/',
-    '/blog/',
-    '/offline/',
-    '/static/css/tailwind.css',
-    '/static/home/manifest.webmanifest',
-    '/static/home/icon.svg',
-    '/static/home/logo.png',
+    '{% url "home:index" %}',
+    '{% url "blog:index" %}',
+    OFFLINE_URL,
+    '{% static "css/tailwind.css" %}',
+    '{% static "home/manifest.webmanifest" %}',
+    '{% static "home/icon.svg" %}',
+    '{% static "home/logo.png" %}',
 ];
 
 self.addEventListener('install', (event) => {
@@ -36,7 +38,7 @@ self.addEventListener('fetch', (event) => {
     if (
         request.method !== 'GET'
         || url.origin !== self.location.origin
-        || url.pathname.startsWith('/admin/')
+        || url.pathname.startsWith(ADMIN_PREFIX)
     ) {
         return;
     }
@@ -52,7 +54,7 @@ self.addEventListener('fetch', (event) => {
                 return response;
             } catch {
                 return await caches.match(request)
-                    || await caches.match('/offline/');
+                    || await caches.match(OFFLINE_URL);
             }
         })());
         return;

@@ -1,3 +1,5 @@
+import os
+
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -73,3 +75,22 @@ class CareerTimelineTests(TestCase):
         self.assertEqual(delta['period'], 'fev/2021 – out/2023')
         self.assertEqual(delta['duration'], '2 anos e 7 meses')
         self.assertEqual(content.career_years(today=date(2026, 12, 17)), 15)
+
+
+class StaticExportTests(TestCase):
+    def test_export_prefixes_links_and_skips_admin_assets(self):
+        import tempfile
+        from pathlib import Path
+
+        from django.core.management import call_command
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            call_command('export_static', base='/repo/', saida=str(out), stdout=open(os.devnull, 'w'))
+
+            home = (out / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('href="/repo/blog/"', home)
+            self.assertIn('/repo/static/css/tailwind.css', home)
+            self.assertIn("'/repo/offline/'", (out / 'service-worker.js').read_text(encoding='utf-8'))
+            self.assertTrue((out / '.nojekyll').exists())
+            self.assertFalse((out / 'static' / 'admin').exists())

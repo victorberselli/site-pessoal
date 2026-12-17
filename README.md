@@ -41,3 +41,17 @@ em `projetc/settings.py`:
 $env:DJANGO_SECRET_KEY = "<gere uma chave longa e aleatoria>"
 python manage.py runserver
 ```
+
+## Publicar no GitHub Pages
+
+O GitHub Pages só serve arquivos estáticos. Gere a cópia estática e publique
+na branch `gh-pages`:
+
+```powershell
+npm run build:css
+python manage.py export_static --base /site-pessoal/ --sem-artigos
+```
+
+A pasta `dist/` contém o site pronto. Na versão estática não existem o painel
+`/admin/`, a busca nem a paginação do blog; artigos só entram se você omitir
+`--sem-artigos`.
