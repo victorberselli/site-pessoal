@@ -214,11 +214,45 @@ def timeline(today=None):
     return items
 
 
-def company_count():
-    return len({experience['company'] for experience in EXPERIENCES})
-
-
 def career_years(today=None):
     today = today or date.today()
     first = min(experience['start'] for experience in EXPERIENCES)
     return today.year - first.year - ((today.month, today.day) < (first.month, first.day))
+
+
+# Fotos do carrossel do topo, em ordem cronológica.
+# Arquivos em home/static/home/fotos/NN.webp (NN = posição na lista).
+_PHOTO_CAPTIONS = [
+    ('Estação de transmissão com torres e antenas', '2015'),
+    ('Encontro com jogadoras da Seleção Brasileira de futebol', '2015'),
+    ('Torres de transmissão ao entardecer', ''),
+    ('Na estrutura de uma antena parabólica de grande porte', ''),
+    ('Unidade móvel de transmissão via satélite', ''),
+    ('Torre de transmissão iluminada à noite', ''),
+    ('Analisador de espectro medindo um sinal em 2,25 GHz', '2017'),
+    ('Rack de áudio e vídeo em cabine de transmissão', '2017'),
+    ('Estúdio montado para uma transmissão esportiva', '2017'),
+    ('Cabine de transmissão de futebol no estádio', '2017'),
+    ('Crachá de Analista de Suporte Técnico de TI', '2017'),
+    ('No alto de uma torre, com equipamento de segurança', '2019'),
+    ('Selfie no topo de uma torre', '2019'),
+    ('Equipe trabalhando em uma torre de telecomunicações', '2019'),
+    ('Antenas no alto de um prédio com vista de Cuiabá', '2019'),
+    ('Antena de enlace sobre veículo de transmissão', '2019'),
+    ('Manutenção de equipamentos com a equipe', '2019'),
+    ('Organização de rack de rede', '2020'),
+    ('Planta industrial de biodiesel', '2022'),
+    ('Planta industrial ao pôr do sol', '2022'),
+    ('Placa eletrônica em manutenção', '2023'),
+    ('Fluxo de processo desenhado no quadro', '2023'),
+    ('Centro de operações com painéis de monitoramento', '2024'),
+    ('Correia transportadora na mineração', '2024'),
+    ('Fibras ópticas conectadas ao switch', '2024'),
+    ('Terminais de controle de acesso', '2025'),
+    ('Bancada com peças de hardware desmontadas', '2026'),
+]
+
+PHOTOS = [
+    {'file': f'home/fotos/{index:02d}.webp', 'caption': caption, 'year': year}
+    for index, (caption, year) in enumerate(_PHOTO_CAPTIONS, start=1)
+]

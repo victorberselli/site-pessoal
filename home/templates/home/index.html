@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Victor A. Berselli | Analista de Tecnologia{% endblock %}
 {% block description %}Victor Alexandre Berselli, analista de tecnologia na Prefeitura de Cuiabá: trajetória profissional em TI, telecomunicações, processos e dados.{% endblock %}
@@ -16,7 +17,7 @@
                 Tecnologia a serviço dos processos e das pessoas.
             </h1>
             <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-                Sou Victor Alexandre Berselli. Há mais de {{ career_years }} anos
+                Há mais de {{ career_years }} anos
                 resolvo problemas de tecnologia em broadcast, indústria,
                 mineração e, agora, no serviço público: da radiofrequência ao
                 banco de dados, do datacenter ao fluxo BPMN.
@@ -30,24 +31,30 @@
                 </a>
             </div>
         </div>
-        <dl class="grid grid-cols-2 gap-4 rounded-3xl border border-white/10 bg-white/[0.06] p-8 shadow-2xl shadow-black/20 backdrop-blur sm:p-10">
-            <div>
-                <dt class="text-sm text-slate-300">Anos de carreira</dt>
-                <dd class="mt-1 text-4xl font-semibold text-green-200">{{ career_years }}+</dd>
+        <div class="hero-carousel relative min-w-0" data-carousel aria-roledescription="carrossel" aria-label="Fotos da trajetória" role="region">
+            <div class="overflow-hidden rounded-3xl border border-white/10 bg-black/30 shadow-2xl shadow-black/30">
+                <ul class="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-carousel-track tabindex="0" aria-label="Fotos; use as setas para navegar">
+                    {% for photo in photos %}
+                        <li class="relative w-full shrink-0 snap-center" aria-roledescription="slide" aria-label="{{ forloop.counter }} de {{ photos|length }}">
+                            <figure class="flex aspect-[4/3] flex-col">
+                                <img class="min-h-0 w-full flex-1 object-contain" src="{% static photo.file %}" alt="{{ photo.caption }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+                                <figcaption class="bg-ink-950/90 px-5 py-3 text-sm text-slate-200">
+                                    {% if photo.year %}<span class="font-semibold text-green-200">{{ photo.year }}</span> · {% endif %}{{ photo.caption }}
+                                </figcaption>
+                            </figure>
+                        </li>
+                    {% endfor %}
+                </ul>
             </div>
-            <div>
-                <dt class="text-sm text-slate-300">Empresas</dt>
-                <dd class="mt-1 text-4xl font-semibold text-green-200">{{ company_count }}</dd>
+            <div class="mt-4 flex items-center justify-between gap-4">
+                <button class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-xl transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-200" type="button" data-carousel-prev aria-label="Foto anterior">←</button>
+                <p class="text-sm tabular-nums text-slate-300" aria-live="polite"><span data-carousel-current>1</span> / {{ photos|length }}</p>
+                <div class="flex gap-2">
+                    <button class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-sm transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-200" type="button" data-carousel-toggle aria-label="Pausar apresentação">❚❚</button>
+                    <button class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-xl transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-200" type="button" data-carousel-next aria-label="Próxima foto">→</button>
+                </div>
             </div>
-            <div>
-                <dt class="text-sm text-slate-300">Municípios com sinal de TV digital</dt>
-                <dd class="mt-1 text-4xl font-semibold text-green-200">114</dd>
-            </div>
-            <div>
-                <dt class="text-sm text-slate-300">Formações</dt>
-                <dd class="mt-1 text-4xl font-semibold text-green-200">{{ education|length }}</dd>
-            </div>
-        </dl>
+        </div>
     </div>
 </section>
 
@@ -218,4 +225,5 @@
         {% endif %}
     </div>
 </section>
+<script src="{% static 'home/carousel.js' %}" defer></script>
 {% endblock %}

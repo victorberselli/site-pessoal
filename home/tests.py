@@ -94,3 +94,19 @@ class StaticExportTests(TestCase):
             self.assertIn("'/repo/offline/'", (out / 'service-worker.js').read_text(encoding='utf-8'))
             self.assertTrue((out / '.nojekyll').exists())
             self.assertFalse((out / 'static' / 'admin').exists())
+
+
+class HeroCarouselTests(TestCase):
+    def test_hero_shows_photo_carousel_instead_of_stats(self):
+        from django.contrib.staticfiles import finders
+
+        from . import content
+
+        response = self.client.get(reverse('home:index'))
+
+        self.assertContains(response, 'data-carousel-track')
+        self.assertContains(response, 'aria-roledescription="slide"', count=len(content.PHOTOS))
+        self.assertNotContains(response, 'Anos de carreira')
+        self.assertNotContains(response, 'Sou Victor Alexandre Berselli.')
+        for photo in content.PHOTOS:
+            self.assertIsNotNone(finders.find(photo['file']), photo['file'])

@@ -19,7 +19,7 @@ def home(request):
             )[:3],
             'experiences': content.timeline(),
             'career_years': content.career_years(),
-            'company_count': content.company_count(),
+            'photos': content.PHOTOS,
             'education': content.EDUCATION,
             'skills': content.SKILLS,
             'linkedin_url': content.LINKEDIN_URL,
