@@ -38,3 +38,38 @@ class HomePageTests(TestCase):
         response = self.client.get(reverse('home:index'))
 
         self.assertContains(response, article.title)
+
+
+class CareerTimelineTests(TestCase):
+    def test_homepage_shows_timeline_in_reverse_order(self):
+        response = self.client.get(reverse('home:index'))
+        html = response.content.decode()
+
+        self.assertContains(response, 'id="trajetoria"')
+        companies = [
+            'Prefeitura de Cuiabá',
+            'EMAL – Empresa de Mineração Aripuanã LTDA.',
+            'Grupo Delta Energia',
+            'Hprint Reprografia e Automação',
+        ]
+        positions = [html.index(company) for company in companies]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_current_job_is_marked(self):
+        response = self.client.get(reverse('home:index'))
+
+        self.assertContains(response, 'nov/2026 – atual')
+        self.assertContains(response, 'out/2024 – nov/2026')
+        self.assertContains(response, 'Atual')
+
+    def test_period_and_duration_labels(self):
+        from datetime import date
+
+        from . import content
+
+        items = content.timeline(today=date(2026, 12, 17))
+        delta = next(i for i in items if i['company'] == 'Grupo Delta Energia')
+
+        self.assertEqual(delta['period'], 'fev/2021 – out/2023')
+        self.assertEqual(delta['duration'], '2 anos e 7 meses')
+        self.assertEqual(content.career_years(today=date(2026, 12, 17)), 15)

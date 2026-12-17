@@ -21,6 +21,8 @@
             </a>
             <div class="flex items-center gap-5 text-sm font-medium text-slate-200 sm:gap-7">
                 <a class="transition hover:text-green-200" href="{% url 'home:index' %}">Início</a>
+                <a class="hidden transition hover:text-green-200 sm:inline" href="{% url 'home:index' %}#sobre">Sobre</a>
+                <a class="transition hover:text-green-200" href="{% url 'home:index' %}#trajetoria">Trajetória</a>
                 <a class="transition hover:text-green-200" href="{% url 'blog:index' %}">Blog</a>
             </div>
         </nav>
@@ -31,7 +33,7 @@
     <footer class="bg-ink-950 text-slate-300">
         <div class="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <p class="font-semibold text-white">Victor A. Berselli</p>
-            <p>Informação, notícias e curiosidades.</p>
+            <p>Analista de Tecnologia · Cuiabá-MT · <a class="font-medium text-green-200 hover:text-green-100" href="https://www.linkedin.com/in/victorberselli/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
         </div>
     </footer>
     <script src="{% static 'home/register-service-worker.js' %}" defer></script>

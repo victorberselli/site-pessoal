@@ -5,6 +5,8 @@ from django.utils import timezone
 
 from blog.models import Article
 
+from . import content
+
 
 def home(request):
     return render(
@@ -15,6 +17,12 @@ def home(request):
                 is_published=True,
                 published_at__lte=timezone.now(),
             )[:3],
+            'experiences': content.timeline(),
+            'career_years': content.career_years(),
+            'company_count': content.company_count(),
+            'education': content.EDUCATION,
+            'skills': content.SKILLS,
+            'linkedin_url': content.LINKEDIN_URL,
         },
     )
 
