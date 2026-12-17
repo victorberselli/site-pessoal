@@ -1,0 +1,79 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142820">
+    <meta name="description" content="Notícias, artigos e curiosidades de Victor A. Berselli.">
+    <link rel="manifest" href="/site-pessoal/static/home/manifest.webmanifest">
+    <link rel="icon" href="/site-pessoal/static/home/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/site-pessoal/static/css/tailwind.css">
+    <title>Blog | Victor A. Berselli</title>
+</head>
+<body class="min-h-screen bg-white font-sans text-slate-900 antialiased">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-ink-950" href="#conteudo">Pular para o conteúdo</a>
+    <header class="relative z-10 border-b border-white/10 bg-ink-950 text-white">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8" aria-label="Navegação principal">
+            <a class="flex items-center gap-3 font-semibold tracking-tight" href="/site-pessoal/">
+                <img class="h-[60px] w-[60px] shrink-0 object-contain" src="/site-pessoal/static/home/logo.png" alt="" width="60" height="60">
+                <span>Victor A. Berselli</span>
+            </a>
+            <div class="flex items-center gap-5 text-sm font-medium text-slate-200 sm:gap-7">
+                <a class="transition hover:text-green-200" href="/site-pessoal/">Início</a>
+                <a class="hidden transition hover:text-green-200 sm:inline" href="/site-pessoal/#sobre">Sobre</a>
+                <a class="transition hover:text-green-200" href="/site-pessoal/#trajetoria">Trajetória</a>
+                <a class="transition hover:text-green-200" href="/site-pessoal/blog/">Blog</a>
+            </div>
+        </nav>
+    </header>
+    <main id="conteudo">
+        
+<section class="bg-ink-950 text-white">
+    <div class="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:py-20">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-green-200">Leitura e descoberta</p>
+        <h1 class="mt-4 text-5xl font-semibold tracking-tight sm:text-6xl">Blog</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+            Notícias, artigos e curiosidades para acompanhar e explorar.
+        </p>
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-6 py-14 sm:px-8 lg:py-20">
+    <form class="mb-9 flex max-w-2xl flex-col gap-3 sm:flex-row" action="/site-pessoal/blog/" method="get" role="search">
+        <label class="sr-only" for="article-search">Buscar publicações</label>
+        <input
+            class="min-h-12 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-slate-900 placeholder:text-slate-500 focus:border-ink-700 focus:outline-none focus:ring-2 focus:ring-ink-700/20"
+            id="article-search"
+            name="q"
+            type="search"
+            value=""
+            placeholder="Buscar notícias e curiosidades"
+        >
+        <button class="min-h-12 rounded-xl bg-ink-950 px-6 font-semibold text-white transition hover:bg-ink-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-700" type="submit">
+            Buscar
+        </button>
+    </form>
+
+    
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-16 text-center">
+            <h2 class="text-2xl font-semibold text-slate-950">
+                Ainda não há publicações
+            </h2>
+            <p class="mt-3 text-slate-600">
+                As novas publicações aparecerão aqui.
+            </p>
+        </div>
+    
+</section>
+
+    </main>
+    <footer class="bg-ink-950 text-slate-300">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p class="font-semibold text-white">Victor A. Berselli</p>
+            <p>Analista de Tecnologia · Cuiabá-MT · <a class="font-medium text-green-200 hover:text-green-100" href="https://www.linkedin.com/in/victorberselli/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+        </div>
+    </footer>
+    <script src="/site-pessoal/static/home/register-service-worker.js" data-service-worker="/site-pessoal/service-worker.js" data-scope="/site-pessoal/" defer></script>
+</body>
+</html>
