@@ -110,3 +110,17 @@ class HeroCarouselTests(TestCase):
         self.assertNotContains(response, 'Sou Victor Alexandre Berselli.')
         for photo in content.PHOTOS:
             self.assertIsNotNone(finders.find(photo['file']), photo['file'])
+
+
+class AssetVersionTests(TestCase):
+    def test_css_and_service_worker_cache_share_content_version(self):
+        from .assets import asset_version
+
+        version = asset_version()
+        page = self.client.get(reverse('home:index'))
+        worker = self.client.get(reverse('home:service_worker'))
+
+        self.assertContains(page, f'css/tailwind.css?v={version}')
+        self.assertContains(page, f'home/carousel.js?v={version}')
+        self.assertContains(worker, f"victor-site-{version}")
+        self.assertContains(worker, f'css/tailwind.css?v={version}')

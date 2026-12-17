@@ -1,11 +1,11 @@
-{% load static %}const CACHE_NAME = 'victor-site-v3';
+{% load static %}const CACHE_NAME = 'victor-site-{{ asset_version }}';
 const OFFLINE_URL = '{% url "home:offline" %}';
 const ADMIN_PREFIX = '{% url "home:index" %}admin/';
 const APP_SHELL = [
     '{% url "home:index" %}',
     '{% url "blog:index" %}',
     OFFLINE_URL,
-    '{% static "css/tailwind.css" %}',
+    '{% static "css/tailwind.css" %}?v={{ asset_version }}',
     '{% static "home/manifest.webmanifest" %}',
     '{% static "home/icon.svg" %}',
     '{% static "home/logo.png" %}',

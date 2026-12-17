@@ -8,7 +8,7 @@
     <meta name="description" content="{% block description %}Espaço institucional e publicações de Victor A. Berselli.{% endblock %}">
     <link rel="manifest" href="{% static 'home/manifest.webmanifest' %}">
     <link rel="icon" href="{% static 'home/icon.svg' %}" type="image/svg+xml">
-    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}?v={{ asset_version }}">
     <title>{% block title %}Victor A. Berselli{% endblock %}</title>
 </head>
 <body class="min-h-screen bg-white font-sans text-slate-900 antialiased">
@@ -36,6 +36,6 @@
             <p>Analista de Tecnologia · Cuiabá-MT · <a class="font-medium text-green-200 hover:text-green-100" href="https://www.linkedin.com/in/victorberselli/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
         </div>
     </footer>
-    <script src="{% static 'home/register-service-worker.js' %}" data-service-worker="{% url 'home:service_worker' %}" data-scope="{% url 'home:index' %}" defer></script>
+    <script src="{% static 'home/register-service-worker.js' %}?v={{ asset_version }}" data-service-worker="{% url 'home:service_worker' %}" data-scope="{% url 'home:index' %}" defer></script>
 </body>
 </html>

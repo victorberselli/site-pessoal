@@ -33,7 +33,7 @@ def offline(request):
 
 def service_worker(request):
     return HttpResponse(
-        render_to_string('home/service-worker.js'),
+        render_to_string('home/service-worker.js', request=request),
         content_type='application/javascript',
         headers={
             'Cache-Control': 'no-cache',
