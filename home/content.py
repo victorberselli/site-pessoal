@@ -220,39 +220,39 @@ def career_years(today=None):
     return today.year - first.year - ((today.month, today.day) < (first.month, first.day))
 
 
-# Fotos do carrossel do topo, em ordem cronológica.
-# Arquivos em home/static/home/fotos/NN.webp (NN = posição na lista).
-_PHOTO_CAPTIONS = [
-    ('Estação de transmissão com torres e antenas', '2015'),
-    ('Encontro com jogadoras da Seleção Brasileira de futebol', '2015'),
-    ('Torres de transmissão ao entardecer', ''),
-    ('Na estrutura de uma antena parabólica de grande porte', ''),
-    ('Unidade móvel de transmissão via satélite', ''),
-    ('Torre de transmissão iluminada à noite', ''),
-    ('Analisador de espectro medindo um sinal em 2,25 GHz', '2017'),
-    ('Rack de áudio e vídeo em cabine de transmissão', '2017'),
-    ('Estúdio montado para uma transmissão esportiva', '2017'),
-    ('Cabine de transmissão de futebol no estádio', '2017'),
-    ('Crachá de Analista de Suporte Técnico de TI', '2017'),
-    ('No alto de uma torre, com equipamento de segurança', '2019'),
-    ('Selfie no topo de uma torre', '2019'),
-    ('Equipe trabalhando em uma torre de telecomunicações', '2019'),
-    ('Antenas no alto de um prédio com vista de Cuiabá', '2019'),
-    ('Antena de enlace sobre veículo de transmissão', '2019'),
-    ('Manutenção de equipamentos com a equipe', '2019'),
-    ('Organização de rack de rede', '2020'),
-    ('Planta industrial de biodiesel', '2022'),
-    ('Planta industrial ao pôr do sol', '2022'),
-    ('Placa eletrônica em manutenção', '2023'),
-    ('Fluxo de processo desenhado no quadro', '2023'),
-    ('Centro de operações com painéis de monitoramento', '2024'),
-    ('Correia transportadora na mineração', '2024'),
-    ('Fibras ópticas conectadas ao switch', '2024'),
-    ('Terminais de controle de acesso', '2025'),
-    ('Bancada com peças de hardware desmontadas', '2026'),
+# Fotos do carrossel do topo, em ordem cronológica: (arquivo, legenda, ano).
+# Os arquivos ficam em home/static/home/fotos/. Para remover uma foto, apague
+# a linha e o arquivo; não é preciso renumerar as demais.
+_PHOTOS = [
+    ('02.webp', 'Encontro com jogadoras da Seleção Brasileira de futebol', '2015'),
+    ('03.webp', 'Torres de transmissão ao entardecer', ''),
+    ('04.webp', 'Na estrutura de uma antena parabólica de grande porte', ''),
+    ('05.webp', 'Unidade móvel de transmissão via satélite', ''),
+    ('06.webp', 'Torre de transmissão iluminada à noite', ''),
+    ('07.webp', 'Analisador de espectro medindo um sinal em 2,25 GHz', '2017'),
+    ('08.webp', 'Rack de áudio e vídeo em cabine de transmissão', '2017'),
+    ('09.webp', 'Estúdio montado para uma transmissão esportiva', '2017'),
+    ('10.webp', 'Cabine de transmissão de futebol no estádio', '2017'),
+    ('11.webp', 'Crachá de Analista de Suporte Técnico de TI', '2017'),
+    ('12.webp', 'No alto de uma torre, com equipamento de segurança', '2019'),
+    ('13.webp', 'Selfie no topo de uma torre', '2019'),
+    ('14.webp', 'Equipe trabalhando em uma torre de telecomunicações', '2019'),
+    ('15.webp', 'Antenas no alto de um prédio com vista de Cuiabá', '2019'),
+    ('16.webp', 'Antena de enlace sobre veículo de transmissão', '2019'),
+    ('17.webp', 'Manutenção de equipamentos com a equipe', '2019'),
+    ('18.webp', 'Organização de rack de rede', '2020'),
+    ('19.webp', 'Planta industrial de biodiesel', '2022'),
+    ('20.webp', 'Planta industrial ao pôr do sol', '2022'),
+    ('21.webp', 'Placa eletrônica em manutenção', '2023'),
+    ('22.webp', 'Arquitetura de dados desenhada no quadro', '2023'),
+    ('23.webp', 'Centro de operações com painéis de monitoramento', '2024'),
+    ('24.webp', 'Correia transportadora na mineração', '2024'),
+    ('25.webp', 'Fusão de fibra óptica e conversor de mídia', '2024'),
+    ('26.webp', 'Terminais de pesagem da britagem', '2025'),
+    ('27.webp', 'Placa de vídeo desmontada para manutenção', '2026'),
 ]
 
 PHOTOS = [
-    {'file': f'home/fotos/{index:02d}.webp', 'caption': caption, 'year': year}
-    for index, (caption, year) in enumerate(_PHOTO_CAPTIONS, start=1)
+    {'file': f'home/fotos/{name}', 'caption': caption, 'year': year}
+    for name, caption, year in _PHOTOS
 ]

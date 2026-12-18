@@ -8,3 +8,4 @@ staticfiles/
 !.env.example
 db.sqlite3
 dist/
+CLAUDE.md
